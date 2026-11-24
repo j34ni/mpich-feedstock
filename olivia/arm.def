@@ -1,0 +1,16 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%post
+    apt update -y
+    DEBIAN_FRONTEND=noninteractive apt install -y --no-install-recommends \
+        git wget ca-certificates make patch tar bzip2 gzip
+    M=$(uname -m)
+    wget -q -P /var/tmp https://github.com/conda-forge/miniforge/releases/download/24.9.2-0/Miniforge3-24.9.2-0-Linux-${M}.sh
+    bash /var/tmp/Miniforge3-24.9.2-0-Linux-${M}.sh -b -p /opt/conda
+    rm -f /var/tmp/Miniforge3-*.sh
+    /opt/conda/bin/conda install -y -n base -c conda-forge rattler-build
+    /opt/conda/bin/conda clean -afy
+
+%env
+    PATH=/opt/conda/bin:/usr/local/bin:/usr/bin:/bin
