@@ -21,3 +21,24 @@ Package output: `olivia/mpich-arm/mpich-feedstock/recipe/output/linux-aarch64/*.
 ```sh
 anaconda upload <the .conda file>
 ```
+
+## Downstream stack (hdf5 / pnetcdf / netcdf-c / netcdf-fortran)
+
+`mpich` is taken from the `j34ni` channel (aarch64), the packages built by the
+previous step are fed to the next one as `file://` channels, in dependency
+order. Compiler pins come from each feedstock's `conda_build_config.yaml`
+(gcc 12.2.0, `c_stdlib: system`), same as the mpich build.
+
+```sh
+cd mpich-feedstock/olivia
+sbatch job-build-arm-stack.sh
+```
+
+Package output: `olivia/<feedstock>/recipe/output/linux-aarch64/*.conda`.
+
+```sh
+anaconda upload hdf5-mpich-conda/recipe/output/linux-aarch64/*.conda \
+  pnetcdf-mpich-conda/recipe/output/linux-aarch64/*.conda \
+  netcdf-c-mpich-conda/recipe/output/linux-aarch64/*.conda \
+  netcdf-fortran-mpich-conda/recipe/output/linux-aarch64/*.conda
+```
